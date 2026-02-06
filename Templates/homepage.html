@@ -1,0 +1,26 @@
+
+{% extends "basetemplate.html" %}
+
+{% block content %}
+<h2>Study Materials Repository</h2>
+<div class="record-container">
+    {% if request.session.last_viewed_item %}
+    <div style="background: #e1f5fe; padding: 10px; border-radius: 5px;">
+        <strong>Recently Viewed:</strong> {{ request.session.last_viewed_item }}
+    </div>
+    {% endif %}
+
+<hr>
+    {% for item in records %}
+    <div class="card" style="border-bottom: 4px">
+        <h3>{{ item.title }}</h3>
+        <p><strong>Course:</strong> {{ item.course }} | <strong>Programme:</strong> {{ item.programme }}</p>
+        <p>{{ item.description }}</p>
+        <a href="{{ item.content_pdf.url }}">Download PDF</a>
+        <small>Uploaded by: {{ item.created_by.username }}</small>
+    </div>
+    {% empty %}
+    <p>No records found. Check back later!</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+django
+django-allauth
+requests
+whitenoise
+gunicorn
+pillow

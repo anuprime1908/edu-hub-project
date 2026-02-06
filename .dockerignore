@@ -1,0 +1,62 @@
+
+# -----------------------------
+# Python / Django
+# -----------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.sqlite3
+*.log
+
+# -----------------------------
+# Virtual environments
+# -----------------------------
+venv/
+.env/
+.env.*
+pip-wheel-metadata/
+
+# -----------------------------
+# Django collected/static files
+# -----------------------------
+staticfiles/
+static/
+media/*
+
+# ⬆️ Ignore media contents, but keep the folder
+!media/
+!media/.gitkeep
+
+# -----------------------------
+# Migrations cache (optional)
+# -----------------------------
+**/migrations/__pycache__/
+
+# -----------------------------
+# IDEs & OS files
+# -----------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# -----------------------------
+# Git
+# -----------------------------
+.git/
+.gitignore
+
+# -----------------------------
+# Docker
+# -----------------------------
+Dockerfile*
+docker-compose.yml
+
+
+# -----------------------------
+# Secrets (IMPORTANT)
+# -----------------------------
+secrets.txt

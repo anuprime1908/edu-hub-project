@@ -1,0 +1,44 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EduHub - {% block title %}Welcome{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <strong>EduHub Logo</strong> | 
+            <a href="{% url 'home' %}">Home</a> |
+            
+            {% if user.is_authenticated %}
+                <a href="#">Dashboard</a> |
+                {% if user.role == 'teacher' %}
+                    <a href="{% url 'upload_content' %}" style="color: gold;">★ Upload Material</a>
+                {% endif %}
+                <a href="#">Profile ({{ user.username }})</a> |
+                <a href="{% url 'account_logout'%}">Logout</a>
+            {% else %}
+                <a href="{% url 'account_login' %}">Login</a> |
+                <a href="{% url 'account_signup' %}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>&copy; 2026 EduHub Project - Built with Django</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends "basetemplate.html" %}
+
+{% block content %}
+<h2>Login to EduHub</h2>
+<form method="POST" action="{% url 'account_login' %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Login</button>
+</form>
+<p>Forgot password? <a href="{% url 'account_reset_password' %}">Reset it here</a>.</p>
+{% endblock %}
